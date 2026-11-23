@@ -38,6 +38,27 @@ sources:
 
       - name: olist_orders_dataset
         description: "Dane klientów."
+        columns:
+          - name: order_id
+            description: "Unikalny identyfikator zamówienia - nie może się powtarzać."
+            tests:
+              - not_null
+              - - unique
+              
+          - name: customer_id
+            description: "Identyfikator klienta wykonującego zamówienie - pole obowiązkowe."
+            tests:
+              - not_null
+
+          - name: order_status
+            description: "Status zamówienia - pole obowiązkowe."
+            tests:
+              - not_null
+
+          - name: order_purchase_timestamp
+            description: "Unikalny identyfikator zamówienia - nie może się powtarzać."
+            tests:
+              - not_null
 
       - name: olist_products_dataset
         description: "Informacje o produktach."
