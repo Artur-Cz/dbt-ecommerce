@@ -1,0 +1,61 @@
+version: 2
+
+sources:
+  - name: olist_bronze
+    description: "Surowe dane e-commerce Olist załadowane do Databricks."
+    catalog: dbt-ecommerce
+    schema: bronze
+
+    tables:
+      - name: olist_customers_dataset
+        description: "Informacje o zamówieniach klientów."
+        columns:
+          - name: customer_id
+            description: "Identyfikator klienta w systemie."
+            tests:
+              - not_null
+
+          - name: customer_unique_id
+            description: "Unikalny identyfikator konsumenta – nie może się powtarzać."
+            tests:
+              - unique
+              - not_null
+
+          - name: customer_zip_code_prefix
+            description: "Prefiks kodu pocztowego – pole obowiązkowe."
+            tests:
+              - not_null
+
+          - name: customer_city
+            description: "Miasto klienta – pole obowiązkowe."
+            tests:
+              - not_null
+
+          - name: customer_state
+            description: "Stan klienta – pole obowiązkowe."
+            tests:
+              - not_null
+
+      - name: olist_orders_dataset
+        description: "Dane klientów."
+
+      - name: olist_products_dataset
+        description: "Informacje o produktach."
+
+      - name: olist_order_items_dataset
+        description: "Produkty przypisane do zamówień."
+
+      - name: olist_sellers_dataset
+        description: "Dane sprzedawców."
+
+      - name: olist_order_payments_dataset
+        description: "Informacje o płatnościach."
+
+      - name: olist_order_reviews_dataset
+        description: "Opinie klientów o zamówieniach."
+
+      - name: olist_geolocation_dataset
+        description: "Dane geolokalizacyjne."
+
+      - name: olist_category_name_translation
+        description: "Tłumaczenia nazw kategorii produktów."
