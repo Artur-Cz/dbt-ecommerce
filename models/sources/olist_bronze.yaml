@@ -8,75 +8,281 @@ sources:
 
     tables:
       - name: olist_customers_dataset
-        description: "Informacje o zamówieniach klientów."
         columns:
           - name: customer_id
-            description: "Identyfikator klienta w systemie."
+            data_type: string
+            description: "Identyfikator klienta w systemie - pole obowiązkowe."
             tests:
               - not_null
-
           - name: customer_unique_id
+            data_type: string
             description: "Unikalny identyfikator konsumenta – nie może się powtarzać."
             tests:
               - unique
               - not_null
-
           - name: customer_zip_code_prefix
+            data_type: long
             description: "Prefiks kodu pocztowego – pole obowiązkowe."
             tests:
               - not_null
-
           - name: customer_city
+            data_type: string
             description: "Miasto klienta – pole obowiązkowe."
             tests:
               - not_null
-
           - name: customer_state
+            data_type: string
             description: "Stan klienta – pole obowiązkowe."
             tests:
               - not_null
-
-      - name: olist_orders_dataset
-        description: "Dane klientów."
+      - name: olist_geolocation_dataset
+        columns:
+          - name: geolocation_zip_code_prefix
+            data_type: long
+            description: "Prefiks kodu pocztowego lokalizacji – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: geolocation_lat
+            data_type: double
+            description: "Szerokość geograficzna lokalizacji – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: geolocation_lng
+            data_type: double
+            description: "Długość geograficzna lokalizacji – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: geolocation_city
+            data_type: string
+            description: "Miasto lokalizacji – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: geolocation_state
+            data_type: string
+            description: "Stan lokalizacji – pole obowiązkowe."
+            tests:
+              - not_null
+      - name: olist_order_items_dataset
         columns:
           - name: order_id
-            description: "Unikalny identyfikator zamówienia - nie może się powtarzać."
+            data_type: string
+            description: "Numer identyfikacyjny zamówienia – pole obowiązkowe, nie może się powtarzać."
             tests:
               - not_null
-              - - unique
-              
-          - name: customer_id
-            description: "Identyfikator klienta wykonującego zamówienie - pole obowiązkowe."
+              - unique
+          - name: order_item_id
+            data_type: long
+            description: "Numer identyfikacyjny typu zamówienia – pole obowiązkowe."
             tests:
               - not_null
-
-          - name: order_status
-            description: "Status zamówienia - pole obowiązkowe."
+          - name: product_id
+            data_type: string
+            description: "Numer identyfikacyjny zamówionego przedmiotu – pole obowiązkowe."
             tests:
               - not_null
-
-          - name: order_purchase_timestamp
-            description: "Unikalny identyfikator zamówienia - nie może się powtarzać."
+          - name: seller_id
+            data_type: string
+            description: "Numer identyfikacyjny sprzedawcy – pole obowiązkowe."
             tests:
               - not_null
-
-      - name: olist_products_dataset
-        description: "Informacje o produktach."
-
-      - name: olist_order_items_dataset
-        description: "Produkty przypisane do zamówień."
-
-      - name: olist_sellers_dataset
-        description: "Dane sprzedawców."
-
+          - name: shipping_limit_date
+            data_type: timestamp
+            description: "Termin wysyłki – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: price
+            data_type: double
+            description: "Cena zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: freight_value
+            data_type: double
+            description: "Cena wysyłki – pole obowiązkowe."
+            tests:
+              - not_null
       - name: olist_order_payments_dataset
-        description: "Informacje o płatnościach."
-
+        columns:
+          - name: order_id
+            data_type: string
+            description: "Numer identyfikacyjny zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: payment_sequential
+            data_type: long
+            description: "Kolej płatności – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: payment_type
+            data_type: string
+            description: "Typ płatności – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: payment_installments
+            data_type: long
+            description: "Liczba rat – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: payment_value
+            data_type: double
+            description: "Wysokość płatności – pole obowiązkowe."
+            tests:
+              - not_null
       - name: olist_order_reviews_dataset
-        description: "Opinie klientów o zamówieniach."
-
-      - name: olist_geolocation_dataset
-        description: "Dane geolokalizacyjne."
-
-      - name: olist_category_name_translation
-        description: "Tłumaczenia nazw kategorii produktów."
+        columns:
+          - name: review_id
+            data_type: string
+            description: "Numer identyfikacyjny opinii klienta – pole obowiązkowe, nie może się powtarzać."
+            tests:
+              - not_null
+              - unique
+          - name: order_id
+            data_type: string
+            description: "Numer identyfikacyjny zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: review_score
+            data_type: long
+            description: "Stan klienta – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: review_comment_title
+            data_type: string
+            description: "Tytuł opinii."
+          - name: review_comment_message
+            data_type: string
+            description: "Treść opinii."
+          - name: review_creation_date
+            data_type: timestamp
+            description: "Data wystawienia opinii – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: review_answer_timestamp
+            data_type: timestamp
+            description: "Data odpowiedzi na opinię – pole obowiązkowe."
+            tests:
+              - not_null
+      - name: olist_orders_dataset
+        columns:
+          - name: order_id
+            data_type: string
+            description: "Numer identyfikacyjny zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: customer_id
+            data_type: string
+            description: "Numer identyfikacyjny klienta – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: order_status
+            data_type: string
+            description: "Stan zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: order_purchase_timestamp
+            data_type: timestamp
+            description: "Data zakupu zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: order_approved_at
+            data_type: timestamp
+            description: "Data zatwierdzenia zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: order_delivered_carrier_date
+            data_type: timestamp
+            description: "Data dostarczenia zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: order_delivered_customer_date
+            data_type: timestamp
+            description: "Data otrzymania zamówienia – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: order_estimated_delivery_date
+            data_type: timestamp
+            description: "Przewidywana data dostarczenia – pole obowiązkowe."
+            tests:
+              - not_null
+      - name: olist_products_dataset
+        columns:
+          - name: product_id
+            data_type: string
+            description: "Numer identyfikacyjny produktu – pole obowiązkowe, nie może się powtarzać."
+            tests:
+              - not_null
+              - unique
+          - name: product_category_name
+            data_type: string
+            description: "Nazwa kategorii produktu – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_name_lenght
+            data_type: long
+            description: " Liczba znaków nazwy produktu – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_description_lenght
+            data_type: long
+            description: "Liczba znaków opisu produktu – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_photos_qty
+            data_type: long
+            description: "Ocena jakości fotografii produktu – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_weight_g
+            data_type: long
+            description: "Waga produktu w gramach – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_length_cm
+            data_type: long
+            description: "Długość produktu w centymetrach – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_height_cm
+            data_type: long
+            description: "Wysokość produktu w centymetrach – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_width_cm
+            data_type: long
+            description: "Szerokość produktu w centymetrach – pole obowiązkowe."
+            tests:
+              - not_null
+      - name: olist_sellers_dataset
+        columns:
+          - name: seller_id
+            data_type: string
+            description: "Numer identyfikacyjny sprzedawcy – pole obowiązkowe, nie może się powtarzać."
+            tests:
+              - not_null
+              - unique
+          - name: seller_zip_code_prefix
+            data_type: long
+            description: "Prefiks kodu pocztowego sprzedawcy – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: seller_city
+            data_type: string
+            description: "Miasto sprzedawcy – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: seller_state
+            data_type: string
+            description: "Stan sprzedawcy – pole obowiązkowe."
+            tests:
+              - not_null
+      - name: product_category_name_translation
+        columns:
+          - name: product_category_name
+            data_type: string
+            description: "Nazwa kategorii produktu – pole obowiązkowe."
+            tests:
+              - not_null
+          - name: product_category_name_english
+            data_type: string
+            description: "Nazwa kategorii produktu po angielsku – pole obowiązkowe."
+            tests:
+              - not_null
