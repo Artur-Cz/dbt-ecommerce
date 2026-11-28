@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_olist_sellers_dataset
+    description: "Model stagingowy dla tabeli sprzedawców Olist, oparty na źródle olist_sellers_dataset."
+    columns:
+      - name: seller_id
+        data_type: string
+        description: "Numer identyfikacyjny produktu - pole obowiązkowe, nie może się powtarzać."
+        tests:
+          - not_null
+          - unique
+      - name: seller_zip_code_prefix
+        data_type: bigint
+        description: "Kod pocztowy sprzedawcy - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: seller_city
+        data_type: string
+        description: "Miasto sprzedawcy - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: seller_state
+        data_type: string
+        description: "Stan sprzedawcy - pole obowiązkowe."
+        tests:
+          - not_null
