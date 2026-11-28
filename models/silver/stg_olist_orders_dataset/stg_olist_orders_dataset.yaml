@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_olist_orders_dataset
+    description: "Model stagingowy dla tabeli zamówień Olist, oparty na źródle olist_orders_dataset."
+    columns:
+      - name: order_id
+        data_type: string
+        description: "Numer identyfikacyjny zamówienia - pole obowiązkowe, nie może się powtarzać."
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_type: string
+        description: "Numer identyfikacyjny klienta - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: order_status
+        data_type: string
+        description: "Status zamówienia - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: order_purchase_timestamp
+        data_type: timestamp
+        description: "Data nabycia zamówienia - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: order_approved_at
+        data_type: timestamp
+        description: "Data zatwierdzenia zamówienia - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: order_delivered_carrier_date
+        data_type: timestamp
+        description: "Przewidywana data dostarczenia zamówienia."
+      - name: order_delivered_customer_date
+        data_type: timestamp
+        description: "Data dostarczenia zamówienia."

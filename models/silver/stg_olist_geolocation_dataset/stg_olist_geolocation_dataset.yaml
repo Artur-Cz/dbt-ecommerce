@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_olist_geolocation_dataset
+    description: "Model stagingowy dla tabeli położenia Olist, oparty na źródle olist_geolocation_dataset."
+    columns:
+      - name: geolocation_zip_code_prefix
+        data_type: bigint
+        description: "Prefiks kodu pocztowego - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: geolocation_lat
+        data_type: double
+        description: "Szerokość geograficzna położenia - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: geolocation_lng
+        data_type: double
+        description: "Długość geograficzna położenia – pole obowiązkowe."
+        tests:
+          - not_null
+      - name: geolocation_city
+        data_type: string
+        description: "Miasto położenia – pole obowiązkowe."
+        tests:
+          - not_null
+      - name: geolocation_state
+        data_type: string
+        description: "Stan położenia – pole obowiązkowe."
+        tests:
+          - not_null

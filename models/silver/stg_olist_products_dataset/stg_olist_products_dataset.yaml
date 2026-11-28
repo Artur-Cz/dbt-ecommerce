@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_olist_products_dataset
+    description: "Model stagingowy dla tabeli produktów Olist, oparty na źródle olist_products_dataset."
+    columns:
+      - name: product_id
+        data_type: string
+        description: "Numer identyfikacyjny produktu - pole obowiązkowe, nie może się powtarzać."
+        tests:
+          - not_null
+          - unique
+      - name: product_category_name
+        data_type: string
+        description: "Kategoria produktu - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: product_name_lenght
+        data_type: bigint
+        description: "Długość nazwy produktu - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: product_description_lenght
+        data_type: bigint
+        description: "Długość opisu produktu - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: product_photos_qty
+        data_type: bigint
+        description: "Jakość zdjęć produktu - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: product_weight_g
+        data_type: bigint
+        description: "Waga produktu w gramach - pole obowiązkowe."
+        tests:
+          - not_null
+      - name: product_length_cm
+        data_type: bigint
+        description: "Długość produktu w centymetrach - pole obowiązkowe."
+        tests:
+          - not_null
