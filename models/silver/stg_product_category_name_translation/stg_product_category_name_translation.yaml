@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_product_category_name_translation
+    description: "Model stagingowy dla tabeli tłumaczeń kategorii produktów, oparty na źródle product_category_name_translation."
+    columns:
+      - name: product_category_name
+        data_type: string
+        description: "Nazwa kategorii produktu w języku brazylijskim - pole obowiązkowe, nie może się powtarzać."
+        tests:
+          - not_null
+          - unique
+      - name: product_category_name_english
+        data_type: string
+        description: "Nazwa kategorii produktu w języku brazylijskim - pole obowiązkowe."
+        tests:
+          - not_null

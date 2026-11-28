@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_olist_customers_dataset
+    description: "Model stagingowy dla tabeli klientów Olist, oparty na źródle olist_customers_dataset."
+    columns:
+      - name: customer_id
+        data_type: string
+        description: "Identyfikator klienta w systemie - pole obowiązkowe."
+        tests:
+          - not_null
+
+      - name: customer_unique_id
+        data_type: string
+        description: "Unikalny identyfikator konsumenta – nie może się powtarzać."
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_zip_code_prefix
+        data_type: long
+        description: "Prefiks kodu pocztowego – pole obowiązkowe."
+        tests:
+          - not_null
+
+      - name: customer_city
+        data_type: string
+        description: "Miasto klienta – pole obowiązkowe."
+        tests:
+          - not_null
+
+      - name: customer_state
+        data_type: string
+        description: "Stan klienta – pole obowiązkowe."
+        tests:
+          - not_null
