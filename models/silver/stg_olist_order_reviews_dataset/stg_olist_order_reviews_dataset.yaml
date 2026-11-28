@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_olist_order_reviews_dataset
-    description: "Model stagingowy dla tabeli recenzji Olist, oparty na źródle olist_order_reveiws_dataset."
+    description: "Model stagingowy dla tabeli recenzji Olist, oparty na źródle olist_order_reviews_dataset."
     columns:
       - name: review_id
         data_type: string
@@ -12,7 +12,7 @@ models:
           - unique
       - name: order_id
         data_type: string
-        description: "Rodzaj płatności - pole obowiązkowe, nie może się powtarzać."
+        description: "Numer identyfikacyjny zamówienia - pole obowiązkowe."
         tests:
           - not_null
       - name: review_score
@@ -22,13 +22,13 @@ models:
           - not_null
       - name: review_comment_title
         data_type: string
-        description: "Tytuł recenzji"
+        description: "Tytuł recenzji."
       - name: review_comment_message
         data_type: string
-        description: "treść recenzji"
+        description: "Treść recenzji."
       - name: review_creation_date
         data_type: timestamp
-        description: "data utworzenia recenzji - pole obowiązkowe."
+        description: "Data utworzenia recenzji - pole obowiązkowe."
         tests:
           - not_null
       - name: review_answer_timestamp
