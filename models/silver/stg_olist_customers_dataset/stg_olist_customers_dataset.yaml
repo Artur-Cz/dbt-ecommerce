@@ -6,15 +6,15 @@ models:
     columns:
       - name: customer_id
         data_type: string
-        description: "Identyfikator klienta w systemie - pole obowiązkowe."
+        description: "Identyfikator klienta w systemie - pole obowiązkowe, nie może się powtarzać."
         tests:
           - not_null
+          - unique
       - name: customer_unique_id
         data_type: string
-        description: "Unikalny identyfikator konsumenta – nie może się powtarzać."
+        description: "Unikalny identyfikator konsumenta – pole obowiązkowe."
         tests:
           - unique
-          - not_null
       - name: customer_zip_code_prefix
         data_type: bigint
         description: "Prefiks kodu pocztowego – pole obowiązkowe."
@@ -30,3 +30,21 @@ models:
         description: "Stan klienta – pole obowiązkowe."
         tests:
           - not_null
+  - name: stg_olist_customers_dataset_duplicates
+    description: "Model dla duplikatów w tabeli klientów Olist, oparty na źródle olist_customers_dataset."
+    columns:
+      - name: customer_id
+        data_type: string
+        description: "Identyfikator klienta w systemie."
+      - name: customer_unique_id
+        data_type: string
+        description: "Unikalny identyfikator konsumenta."
+      - name: customer_zip_code_prefix
+        data_type: bigint
+        description: "Prefiks kodu pocztowego."
+      - name: customer_city
+        data_type: string
+        description: "Miasto klienta."
+      - name: customer_state
+        data_type: string
+        description: "Stan klienta."
