@@ -13,8 +13,8 @@ cleaned_data AS (
         CAST(geolocation_zip_code_prefix AS int) AS geolocation_zip_code_prefix,
         geolocation_lat,
         geolocation_lng,
-        LOWER(NULLIF(TRIM(regexp_replace(customer_city, '\\s+', ' '), ''))) AS customer_city,
-        UPPER(NULLIF(TRIM(regexp_replace(customer_state, '\\s+', ' '), ''))) AS customer_state
+        LOWER(NULLIF(TRIM(regexp_replace(geolocation_city, '\\s+', ' ')), '')) AS geolocation_city,
+        UPPER(NULLIF(TRIM(regexp_replace(geolocation_state, '\\s+', ' ')), '')) AS geolocation_state
     FROM bronze_export
 ),
 
@@ -29,9 +29,9 @@ standardized_data AS (
 )
 
 SELECT
-    geolocation_zip_code_prefix AS geo_geolocation_zip_code_prefix,
-    geolocation_lat AS geo_geolocation_lat,
-    geolocation_lng AS geo_geolocation_lng,
-    geolocation_city AS geo_geolocation_city,
-    geolocation_state AS geo_geolocation_state
+    geolocation_zip_code_prefix AS geolocation_zip_code_prefix,
+    geolocation_lat AS geolocation_lat,
+    geolocation_lng AS geolocation_lng,
+    geolocation_city AS geolocation_city,
+    geolocation_state AS geolocation_state
 FROM standardized_data

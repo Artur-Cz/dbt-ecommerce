@@ -30,8 +30,8 @@ standardized_data AS (
 )
 
 SELECT
-    payment_sequential AS orp_payment_sequential,
-    payment_type AS orp_payment_type,
-    payment_installments AS orp_payment_installments,
-    payment_value AS orp_payment_value
+    payment_sequential AS payment_sequential,
+    payment_type AS payment_type,
+    payment_installments AS payment_installments,
+    payment_value AS payment_value
 FROM standardized_data

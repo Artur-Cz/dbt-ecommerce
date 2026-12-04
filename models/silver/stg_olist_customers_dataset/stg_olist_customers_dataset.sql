@@ -13,8 +13,8 @@ cleaned_data AS (
         NULLIF(TRIM(customer_id), '') AS customer_id,
         NULLIF(TRIM(customer_unique_id), '') AS customer_unique_id,
         CAST(customer_zip_code_prefix AS int) AS customer_zip_code_prefix,
-        LOWER(NULLIF(TRIM(regexp_replace(customer_city, '\\s+', ' '), ''))) AS customer_city,
-        UPPER(NULLIF(TRIM(regexp_replace(customer_state, '\\s+', ' '), ''))) AS customer_state
+        LOWER(NULLIF(TRIM(regexp_replace(customer_city, '\\s+', ' ')), '')) AS customer_city,
+        UPPER(NULLIF(TRIM(regexp_replace(customer_state, '\\s+', ' ')), '')) AS customer_state
     FROM bronze_export
 ),
 
@@ -37,10 +37,10 @@ deduplicated_data AS (
 )
 
 SELECT
-    customer_id AS cus_customer_id,
-    customer_unique_id AS cus_customer_unique_id,
-    customer_zip_code_prefix AS cus_customer_zip_code_prefix,
-    customer_city AS cus_customer_city,
-    customer_state AS cus_customer_state
+    customer_id AS customer_id,
+    customer_unique_id AS customer_unique_id,
+    customer_zip_code_prefix AS customer_zip_code_prefix,
+    customer_city AS customer_city,
+    customer_state AS customer_state
 FROM deduplicated_data
 WHERE duplicate_count = 1
