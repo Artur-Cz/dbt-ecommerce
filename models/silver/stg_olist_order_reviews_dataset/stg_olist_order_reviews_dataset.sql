@@ -27,6 +27,7 @@ standardized_data AS (
     SELECT
         review_id,
         COALESCE(order_id, 'NULL') AS order_id,
+        COALESCE(review_score, -1) AS review_score,
         COALESCE(review_comment_title, 'N/A') AS review_comment_title,
         COALESCE(review_comment_message, 'N/A') AS review_comment_message,
         COALESCE(review_creation_date, '1900-01-01') AS review_creation_date,
@@ -43,11 +44,12 @@ deduplicated_data AS (
 )
 
 SELECT
-    review_id AS orr_review_id,
-    order_id AS orr_order_id,
-    review_comment_title AS orr_review_comment_title,
-    review_comment_message AS orr_review_comment_message,
-    review_creation_date AS orr_review_creation_date,
-    review_answer_timestamp AS orr_review_answer_timestamp
-FROM standardized_data
+    review_id AS review_id,
+    order_id AS order_id,
+    review_score AS review_score,
+    review_comment_title AS review_comment_title,
+    review_comment_message AS review_comment_message,
+    review_creation_date AS review_creation_date,
+    review_answer_timestamp AS review_answer_timestamp
+FROM deduplicated_data
 WHERE duplicate_count = 1

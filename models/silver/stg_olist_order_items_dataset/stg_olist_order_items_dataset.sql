@@ -23,6 +23,7 @@ cleaned_data AS (
 ),
 
 standardized_data AS (
+    SELECT
         order_id, 
         COALESCE(order_item_id, -1) AS order_item_id
         product_id,
@@ -30,6 +31,7 @@ standardized_data AS (
         COALESCE(shipping_limit_date, '1900-01-01') AS shipping_limit_date,
         COALESCE(price, -1.00) AS price,
         COALESCE(freight_value, -1.00) AS freight_value
+    FROM cleaned_data
 )
 
 SELECT

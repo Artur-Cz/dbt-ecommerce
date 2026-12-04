@@ -17,7 +17,7 @@ cleaned_data AS (
         CAST(product_name_lenght AS int) AS product_name_lenght,
         CAST(product_photos_qty AS int) AS product_photos_qty,
         CAST(product_weight_g AS int) AS product_weight_g,
-        TRIM(product_length_cm AS int) AS product_length_cm
+        CAST(product_length_cm AS int) AS product_length_cm
     FROM bronze_export
 ),
 
@@ -41,10 +41,11 @@ deduplicated_data AS (
 )
 
 SELECT
-    product_category_name AS pro_product_category_name,
-    product_name_lenght AS pro_product_name_lenght,
-    product_photos_qty AS pro_product_photos_qty,
-    product_weight_g AS pro_product_weight_g,
-    product_length_cm AS pro_product_length_cm
-FROM cleaned_data
+    product_id AS product_id,
+    product_category_name AS product_category_name,
+    product_name_lenght AS product_name_lenght,
+    product_photos_qty AS product_photos_qty,
+    product_weight_g AS product_weight_g,
+    product_length_cm AS product_length_cm
+FROM deduplicated_data
 WHERE duplicate_count = 1
