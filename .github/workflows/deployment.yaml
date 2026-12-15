@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   deploy:
@@ -35,10 +35,10 @@ jobs:
           mkdir -p ~/.dbt
 
           cat > ~/.dbt/profiles.yml <<'EOF'
-          olist_dbt:
-            target: prod
+          dbt_ecommerce:
+            target: default
             outputs:
-              prod:
+              default:
                 type: databricks
                 host: "{{ env_var('DATABRICKS_HOST') }}"
                 http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
@@ -52,4 +52,4 @@ jobs:
         run: dbt deps
 
       - name: Build production models
-        run: dbt build --target prod
+        run: dbt build --target default
