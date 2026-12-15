@@ -46,6 +46,7 @@ SELECT
     product_id AS product_id,
     product_category_name AS product_category_name,
     product_name_lenght AS product_name_lenght,
+    product_name_lenght AS product_description_lenght,
     product_photos_qty AS product_photos_qty,
     product_weight_g AS product_weight_g,
     product_length_cm AS product_length_cm
