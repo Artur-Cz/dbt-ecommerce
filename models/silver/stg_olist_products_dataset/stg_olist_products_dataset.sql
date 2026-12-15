@@ -15,6 +15,7 @@ cleaned_data AS (
         NULLIF(TRIM(product_id), '') AS product_id,
         NULLIF(TRIM(product_category_name), '') AS product_category_name,
         CAST(product_name_lenght AS int) AS product_name_lenght,
+        CAST(product_description_lenght AS int) AS product_description_lenght,
         CAST(product_photos_qty AS int) AS product_photos_qty,
         CAST(product_weight_g AS int) AS product_weight_g,
         CAST(product_length_cm AS int) AS product_length_cm
@@ -24,8 +25,9 @@ cleaned_data AS (
 standardized_data AS (
     SELECT
         product_id,
-        COALESCE(product_category_name, 'N/A') AS product_category_name,
+        COALESCE(product_category_name, 'N/A') AS product_category_name,       
         COALESCE(product_name_lenght, -1) AS product_name_lenght,
+        COALESCE(product_description_lenght, -1) AS product_description_lenght,
         COALESCE(product_photos_qty, -1) AS product_photos_qty,
         COALESCE(product_weight_g, -1) AS product_weight_g,
         COALESCE(product_length_cm, -1) AS product_length_cm
