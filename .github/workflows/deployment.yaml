@@ -43,7 +43,7 @@ jobs:
                 host: "{{ env_var('DATABRICKS_HOST') }}"
                 http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
                 token: "{{ env_var('DATABRICKS_TOKEN') }}"
-                catalog: olist_catalog
+                catalog: dbt-ecommerce
                 schema: dbt_prod
                 threads: 4
           EOF
