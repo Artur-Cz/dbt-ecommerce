@@ -14,13 +14,13 @@ cleaned_data AS (
 
 standardized_data AS (
     SELECT
-        product_category_name,
+        COALESCE(product_category_name, 'N/A') AS product_category_name
         COALESCE(product_category_name_english, 'N/A') AS product_category_name_english
     FROM cleaned_data
     WHERE product_category_name IS NOT NULL
 )
 
 SELECT
-    product_category_name AS tra_product_category_name,
-    product_category_name_english AS tra_product_category_name_english
+    product_category_name AS product_category_name,
+    product_category_name_english AS product_category_name_english
 FROM standardized_data
