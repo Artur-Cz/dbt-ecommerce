@@ -18,7 +18,7 @@ cleaned_data AS (
         NULLIF(TRIM(review_comment_title), '') AS review_comment_title,
         NULLIF(TRIM(review_comment_message), '') AS review_comment_message,
         CAST(review_creation_date AS DATE) AS review_creation_date,
-        review_answer_timestamp
+        CAST(review_answer_timestamp AS DATE) AS review_answer_timestamp
     FROM bronze_export
     WHERE review_creation_date IS NOT NULL
 ),
@@ -31,7 +31,7 @@ standardized_data AS (
         COALESCE(review_comment_title, 'N/A') AS review_comment_title,
         COALESCE(review_comment_message, 'N/A') AS review_comment_message,
         COALESCE(review_creation_date, '1900-01-01') AS review_creation_date,
-        review_answer_timestamp
+        COALESCE(review_answer_timestamp, '1900-01-01') AS review_answer_timestamp
     FROM cleaned_data
     WHERE review_id IS NOT NULL
 ),
