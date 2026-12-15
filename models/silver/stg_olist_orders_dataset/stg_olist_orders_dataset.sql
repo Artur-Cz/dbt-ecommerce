@@ -27,8 +27,8 @@ standardized_data AS (
         order_id,
         COALESCE(customer_id, 'NULL') AS customer_id,
         COALESCE(order_status, 'N/A') AS order_status,
-        COALESCE(order_purchase_timestamp, '1900-01-01 00:00:00') AS order_purchase_timestamp
-        COALESCE(order_approved_at, '1900-01-01 00:00:00') AS order_approved_at
+        COALESCE(order_purchase_timestamp, '1900-01-01 00:00:00') AS order_purchase_timestamp,
+        COALESCE(order_approved_at, '1900-01-01 00:00:00') AS order_approved_at,
         COALESCE(order_delivered_carrier_date, '1900-01-01') AS order_delivered_carrier_date,
         COALESCE(order_delivered_customer_date, '1900-01-01') AS order_delivered_customer_date
     FROM cleaned_data
