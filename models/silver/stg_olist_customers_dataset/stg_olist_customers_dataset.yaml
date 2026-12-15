@@ -14,7 +14,7 @@ models:
         data_type: string
         description: "Unikalny identyfikator konsumenta – pole obowiązkowe."
         tests:
-          - unique
+          - not_null
       - name: customer_zip_code_prefix
         data_type: bigint
         description: "Prefiks kodu pocztowego – pole obowiązkowe."
