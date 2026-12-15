@@ -30,6 +30,7 @@ standardized_data AS (
 )
 
 SELECT
+    order_id,
     payment_sequential AS payment_sequential,
     payment_type AS payment_type,
     payment_installments AS payment_installments,
