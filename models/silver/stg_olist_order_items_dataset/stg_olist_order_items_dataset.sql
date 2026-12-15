@@ -25,7 +25,7 @@ cleaned_data AS (
 standardized_data AS (
     SELECT
         order_id, 
-        COALESCE(order_item_id, -1) AS order_item_id
+        COALESCE(order_item_id, -1) AS order_item_id,
         product_id,
         seller_id,
         COALESCE(shipping_limit_date, '1900-01-01') AS shipping_limit_date,
@@ -35,11 +35,11 @@ standardized_data AS (
 )
 
 SELECT
-    order_id AS ori_order_id,
-    order_item_id AS ori_order_item_id,
-    product_id AS ori_product_id,
-    seller_id AS ori_seller_id,
-    shipping_limit_date AS ori_shipping_limit_date,
-    price AS ori_price,
-    freight_value AS ori_freight_value
+    order_id AS order_id,
+    order_item_id AS order_item_id,
+    product_id AS product_id,
+    seller_id AS seller_id,
+    shipping_limit_date AS shipping_limit_date,
+    price AS price,
+    freight_value AS freight_value
 FROM standardized_data

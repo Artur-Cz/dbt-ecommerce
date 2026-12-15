@@ -14,7 +14,7 @@ cleaned_data AS (
 
 standardized_data AS (
     SELECT
-        product_category_name
+        product_category_name,
         COALESCE(product_category_name_english, 'N/A') AS product_category_name_english
     FROM cleaned_data
     WHERE product_category_name IS NOT NULL
