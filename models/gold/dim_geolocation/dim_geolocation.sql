@@ -1,3 +1,3 @@
 SELECT
 *
-FROM {{ ref("stg_olist_geolocations_dataset") }}
+FROM {{ ref("stg_olist_geolocation_dataset") }}
